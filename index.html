@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Animations</title>
+<meta name="claude:search" content="Marketing website for Star Animations, a 3D animation studio. A live WebGL hero with a glossy rotating star, a scrolling showreel of sample projects, services, a scroll-driven production timeline with timecode, and a brief form. Dark cinematic look with amber and coral light. Also known as an animation studio portfolio or agency landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: single dark world. Ink ground, ivory type, amber star light, coral rim. Layout: full-bleed WebGL hero, then editorial rows with hairlines. */
+:root{--ink:#06070D;--ink2:#0C0E19;--panel:#121524;--line:rgba(244,240,230,.13);--ivory:#F4F0E6;--mute:#A9ACBD;--star:#FFB938;--nova:#FF5C7A;
+--display:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;--body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'DM Mono',ui-monospace,Menlo,monospace;--gut:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--ink);color:var(--ivory);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0;text-wrap:balance}a{color:inherit;text-decoration:none}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.wrap{padding-inline:var(--gut);max-width:1600px;margin-inline:auto}
+:focus-visible{outline:2px solid var(--star);outline-offset:3px;border-radius:4px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<style>
+.nav{position:fixed;inset:0 0 auto 0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px var(--gut);transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(6,7,13,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px/1 var(--display);letter-spacing:-.01em}
+.brand svg{width:28px;height:28px}
+.nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+.nav ul a{font-size:15px;color:var(--mute);transition:color .2s}.nav ul a:hover{color:var(--ivory)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px/1 var(--body);border:1px solid var(--line);color:var(--ivory);background:transparent;cursor:pointer;transition:transform .25s,background .25s,color .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--ivory)}
+.btn.hot{background:var(--star);color:#1a1100;border-color:var(--star)}.btn.hot:hover{background:#ffcb6b;border-color:#ffcb6b}
+.btn svg{width:16px;height:16px;transition:transform .25s}.btn:hover svg{transform:translateX(3px)}
+@media (max-width:860px){.nav ul{display:none}}
+</style>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" data-go="top" aria-label="Star Animations, back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><path d="M16 2.5c.9 0 1.5.5 1.9 1.4l2.7 5.8 6.3.8c1.9.2 2.6 2.4 1.2 3.7l-4.6 4.3 1.2 6.3c.3 1.9-1.6 3.3-3.3 2.4L16 24.2l-5.5 3c-1.7.9-3.6-.5-3.3-2.4l1.2-6.3-4.6-4.3c-1.4-1.3-.7-3.5 1.2-3.7l6.3-.8 2.7-5.8c.4-.9 1-1.4 1.7-1.4z" fill="url(#lg)"/></svg>
+    Star Animations
+  </a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#work" data-go="work">Work</a></li><li><a href="#services" data-go="services">Services</a></li><li><a href="#process" data-go="process">Process</a></li><li><a href="#studio" data-go="studio">Studio</a></li>
+  </ul></nav>
+  <a class="btn hot" href="#contact" data-go="contact">Start a project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+</header>
+
+<main>
+<!-- HERO -->
+<style>
+.hero{position:relative;min-height:max(720px,100svh);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;background:radial-gradient(1200px 700px at 75% 40%,#1a1630 0%,#0a0b17 55%,var(--ink) 100%)}
+#stage{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.hero .fallback{position:absolute;right:12%;top:22%;width:min(36vw,420px);aspect-ratio:1;z-index:-1;display:none;filter:drop-shadow(0 0 80px rgba(255,185,56,.45))}
+.hero.nogl .fallback{display:block}
+.hero-copy{padding:150px var(--gut) 40px;max-width:1600px;width:100%;margin-inline:auto}
+.hero h1{font:800 clamp(52px,10.2vw,168px)/.9 var(--display);letter-spacing:-.04em;max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--star)}
+.hero .lede{max-width:46ch;margin-top:28px;font-size:clamp(17px,1.5vw,20px);color:#CFD1DE}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px var(--gut);border-top:1px solid var(--line);max-width:1600px;width:100%;margin-inline:auto;margin-top:56px}
+.hero-meta span:last-child{display:flex;align-items:center;gap:10px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--nova);box-shadow:0 0 12px var(--nova);animation:blink 1.6s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.2}}
+</style>
+<section class="hero" id="top">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <svg class="fallback" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5c.9 0 1.5.5 1.9 1.4l2.7 5.8 6.3.8c1.9.2 2.6 2.4 1.2 3.7l-4.6 4.3 1.2 6.3c.3 1.9-1.6 3.3-3.3 2.4L16 24.2l-5.5 3c-1.7.9-3.6-.5-3.3-2.4l1.2-6.3-4.6-4.3c-1.4-1.3-.7-3.5 1.2-3.7l6.3-.8 2.7-5.8c.4-.9 1-1.4 1.7-1.4z" fill="#FFB938"/></svg>
+  <div class="hero-copy">
+    <p class="mono" style="margin-bottom:22px">3D animation studio</p>
+    <h1>Stories that <em>shine</em> in 3D.</h1>
+    <p class="lede">Star Animations makes characters, products and whole worlds for brands, films and games. Designed and rendered frame by frame.</p>
+    <div class="cta">
+      <a class="btn hot" href="#work" data-go="work">See the work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      <a class="btn" href="#contact" data-go="contact">Tell us your idea</a>
+    </div>
+  </div>
+  <div class="hero-meta mono"><span>24 fps · HD to 8K · Worldwide</span><span><i class="dot"></i>Booking projects for 2027</span></div>
+</section>
+
+<!-- MARQUEE -->
+<style>
+.marquee{border-block:1px solid var(--line);overflow:hidden;background:var(--ink2)}
+.track{display:flex;width:max-content;animation:slide 38s linear infinite}
+.track span{display:flex;align-items:center;gap:44px;padding:22px 22px 22px 0;font:800 clamp(28px,4vw,52px)/1 var(--display);letter-spacing:-.02em;white-space:nowrap;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(244,240,230,.5)}
+.track span i{width:14px;height:14px;background:var(--star);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<div class="marquee" aria-label="Disciplines">
+  <div class="track" aria-hidden="true">
+    <span>Character animation<i></i>Product visualisation<i></i>Motion design<i></i>Game cinematics<i></i>Title sequences<i></i>VFX<i></i></span>
+    <span>Character animation<i></i>Product visualisation<i></i>Motion design<i></i>Game cinematics<i></i>Title sequences<i></i>VFX<i></i></span>
+  </div>
+</div>
+
+<!-- WORK -->
+<style>
+.work{padding:clamp(80px,11vw,170px) 0 clamp(60px,8vw,120px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.sec-head h2{font:800 clamp(40px,6.4vw,104px)/.95 var(--display);letter-spacing:-.035em;max-width:12ch}
+.sec-head .side{max-width:36ch;display:flex;flex-direction:column;gap:18px}
+.sec-head .side p{color:var(--mute)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ivory);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
+.arrows button:hover{background:var(--ivory);color:var(--ink)}
+.arrows svg{width:18px;height:18px}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gut) 28px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;outline-offset:-4px}
+.card{position:relative;flex:0 0 min(80vw,430px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;scroll-snap-align:start;border:1px solid var(--line);background:var(--panel);isolation:isolate;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.card:hover{transform:translateY(-8px);border-color:rgba(244,240,230,.4)}
+.card canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.card::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(6,7,13,.88),transparent);z-index:0}
+.card .top{position:absolute;inset:18px 20px auto 20px;display:flex;justify-content:space-between;z-index:1}
+.card .top span{color:#E6E3DA;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.card .bot{position:absolute;inset:auto 22px 22px 22px;z-index:1;display:flex;flex-direction:column;gap:8px}
+.card h3{font:800 clamp(28px,3vw,38px)/1 var(--display);letter-spacing:-.02em}
+.pill{align-self:flex-start;padding:7px 12px;border-radius:999px;border:1px solid rgba(244,240,230,.35);backdrop-filter:blur(6px);background:rgba(6,7,13,.35);color:#EFECE3}
+</style>
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Selected work</h2>
+      <div class="side">
+        <p>A look at the kind of films we make. These six are sample titles, so swap in your real reel.</p>
+        <div class="arrows"><button type="button" id="prev" aria-label="Previous project"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9H2M7 4L2 9l5 5"/></svg></button><button type="button" id="next" aria-label="Next project"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h14M11 4l5 5-5 5"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Selected projects, scroll sideways">
+    <article class="card"><canvas data-scene="orbs" aria-hidden="true"></canvas><div class="top mono"><span>01</span><span>Brand film</span></div><div class="bot"><h3>Orbit</h3><span class="pill mono">1:30 · 4K</span></div></article>
+    <article class="card"><canvas data-scene="tunnel" aria-hidden="true"></canvas><div class="top mono"><span>02</span><span>Game cinematic</span></div><div class="bot"><h3>Halo Run</h3><span class="pill mono">2:10 · Realtime + pre-rendered</span></div></article>
+    <article class="card"><canvas data-scene="blob" aria-hidden="true"></canvas><div class="top mono"><span>03</span><span>Character short</span></div><div class="bot"><h3>Little Comet</h3><span class="pill mono">4:45 · 24 fps</span></div></article>
+    <article class="card"><canvas data-scene="cube" aria-hidden="true"></canvas><div class="top mono"><span>04</span><span>Product visualisation</span></div><div class="bot"><h3>Atlas Watch</h3><span class="pill mono">0:45 · Macro + hero</span></div></article>
+    <article class="card"><canvas data-scene="ribbon" aria-hidden="true"></canvas><div class="top mono"><span>05</span><span>Title sequence</span></div><div class="bot"><h3>Tidal</h3><span class="pill mono">1:00 · Broadcast</span></div></article>
+    <article class="card"><canvas data-scene="rings" aria-hidden="true"></canvas><div class="top mono"><span>06</span><span>Architectural flythrough</span></div><div class="bot"><h3>Meridian</h3><span class="pill mono">3:00 · 8K stills</span></div></article>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<style>
+.services{padding:clamp(60px,8vw,130px) 0;background:var(--ink2);border-block:1px solid var(--line)}
+.row{display:grid;grid-template-columns:70px minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,.8fr) 40px;gap:28px;align-items:start;padding:40px 0;border-top:1px solid var(--line);transition:padding .35s,background .35s}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:hover{background:linear-gradient(90deg,rgba(255,185,56,.07),transparent 70%);padding-left:16px}
+.row h3{font:800 clamp(26px,3vw,44px)/1.02 var(--display);letter-spacing:-.025em;transition:color .3s}
+.row:hover h3{color:var(--star)}
+.row p{color:var(--mute);max-width:44ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{padding:6px 11px;border:1px solid var(--line);border-radius:999px}
+.row .ar{width:32px;height:32px;color:var(--mute);transition:transform .35s,color .3s}
+.row:hover .ar{transform:rotate(45deg);color:var(--star)}
+@media (max-width:980px){.row{grid-template-columns:48px 1fr;gap:14px 18px}.row p,.row .tags{grid-column:2}.row .ar{display:none}}
+</style>
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head"><h2>What we make</h2><div class="side"><p>Four disciplines, one team. Everything is modelled, rigged, animated, lit and rendered by the same people who talked to you about it.</p></div></div>
+    <div>
+      <div class="row"><span class="mono">01</span><h3>Character &amp; creature animation</h3><p>Performance-led characters for film, series and brands, with rigs built so every pose carries weight and intent.</p><div class="tags mono"><span>Rigging</span><span>Facial</span><span>Cloth &amp; hair</span></div><svg class="ar" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 24L24 8M10 8h14v14"/></svg></div>
+      <div class="row"><span class="mono">02</span><h3>Product &amp; architectural visualisation</h3><p>Photoreal hero shots, exploded views and flythroughs, built from CAD or sketches before the real thing exists.</p><div class="tags mono"><span>PBR materials</span><span>Path tracing</span><span>Flythroughs</span></div><svg class="ar" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 24L24 8M10 8h14v14"/></svg></div>
+      <div class="row"><span class="mono">03</span><h3>Motion design &amp; explainers</h3><p>Clear 2.5D and 3D films that turn a complicated idea into thirty seconds anyone can follow.</p><div class="tags mono"><span>Storyboards</span><span>Sound design</span><span>Social cutdowns</span></div><svg class="ar" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 24L24 8M10 8h14v14"/></svg></div>
+      <div class="row"><span class="mono">04</span><h3>Cinematics &amp; VFX</h3><p>Game trailers, title sequences and effects shots, from previs through simulation to final composite.</p><div class="tags mono"><span>Previs</span><span>Simulation</span><span>Compositing</span></div><svg class="ar" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 24L24 8M10 8h14v14"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<style>
+.process{padding:clamp(80px,11vw,170px) 0}
+.pgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,110px);align-items:start}
+.tc{position:sticky;top:110px;display:flex;flex-direction:column;gap:18px}
+.tc .read{font:500 clamp(54px,8.4vw,132px)/1 var(--mono);letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:var(--ivory)}
+.tc .read b{color:var(--star);font-weight:500}
+.tc .stage-name{font:800 clamp(22px,2.4vw,34px)/1.1 var(--display);letter-spacing:-.02em;min-height:2.2em}
+.bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,var(--star),var(--nova))}
+.steps{position:relative;display:flex;flex-direction:column;padding-left:38px}
+.steps::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:7px;top:8px;width:2px;height:calc((100% - 16px)*var(--p,0));background:linear-gradient(var(--star),var(--nova));box-shadow:0 0 14px var(--star)}
+.step{position:relative;padding:0 0 64px;opacity:.5;transition:opacity .4s}.step:last-child{padding-bottom:0}
+.step.on{opacity:1}
+.step::before{content:"";position:absolute;left:-38px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid var(--line);transition:border-color .3s,background .3s}
+.step.on::before{border-color:var(--star);background:var(--star)}
+.step h3{font:800 clamp(26px,2.8vw,40px)/1.05 var(--display);letter-spacing:-.02em;margin:6px 0 12px}
+.step p{color:var(--mute);max-width:46ch}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr}.tc{top:64px;z-index:5;background:linear-gradient(var(--ink) 80%,transparent);padding:14px 0 18px;gap:10px}.tc .stage-name{min-height:0;font-size:20px}.tc .read{font-size:48px}}
+</style>
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>From brief to final frame</h2><div class="side"><p>Scroll to run the timeline. Every film we make moves through the same six stages, and you sign off at each one.</p></div></div>
+    <div class="pgrid" id="pgrid">
+      <div class="tc"><span class="mono">Timecode · 24 fps</span><div class="read" id="tcRead">00<b>:</b>00<b>:</b>00</div><div class="stage-name" id="tcName">Brief &amp; script</div><div class="bar"><i></i></div></div>
+      <div class="steps" id="steps">
+        <div class="step on"><span class="mono">Stage 01</span><h3>Brief &amp; script</h3><p>We start with the story: who it is for, what it should feel like, how long it runs and where it will play.</p></div>
+        <div class="step"><span class="mono">Stage 02</span><h3>Storyboard &amp; animatic</h3><p>Boards are cut to sound at full frame rate, so you approve the timing before a single model is built.</p></div>
+        <div class="step"><span class="mono">Stage 03</span><h3>Modelling &amp; rigging</h3><p>Hard-surface and organic models, clean topology, UVs and rigs that animators can really perform with.</p></div>
+        <div class="step"><span class="mono">Stage 04</span><h3>Layout &amp; animation</h3><p>Camera first, then blocking, then the spline pass where weight, timing and personality appear.</p></div>
+        <div class="step"><span class="mono">Stage 05</span><h3>Lighting &amp; rendering</h3><p>Physically based materials, path-traced light and a render farm that turns frames around overnight.</p></div>
+        <div class="step"><span class="mono">Stage 06</span><h3>Comp, grade &amp; delivery</h3><p>Compositing, final sound mix and colour grade, delivered for broadcast, cinema, web or realtime engines.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<style>
+.studio{padding:clamp(70px,9vw,140px) 0;background:var(--ink2);border-top:1px solid var(--line);position:relative;overflow:hidden}
+.studio::before{content:"";position:absolute;width:60vw;aspect-ratio:1;right:-18vw;top:-20vw;background:radial-gradient(circle,rgba(255,92,122,.16),transparent 62%);pointer-events:none}
+.statement{font:800 clamp(30px,5vw,78px)/1.02 var(--display);letter-spacing:-.03em;max-width:20ch;position:relative}
+.statement span{color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,60px);margin-top:72px;padding-top:36px;border-top:1px solid var(--line);position:relative}
+.facts h3{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--star);margin-bottom:14px}
+.facts p{color:#CFD1DE}
+@media (max-width:760px){.facts{grid-template-columns:1fr}}
+</style>
+<section class="studio" id="studio">
+  <div class="wrap">
+    <p class="statement">An independent studio with a big render queue. <span>We take an idea from first sketch to final frame, and the same small team stays with it the whole way.</span></p>
+    <div class="facts">
+      <div><h3>Delivered for</h3><p>Broadcast, cinema, web and social, installations, and realtime engines.</p></div>
+      <div><h3>Formats</h3><p>24, 25, 30 and 60 fps. HD through 8K. Stereo and surround sound. Vertical and square cutdowns.</p></div>
+      <div><h3>Where</h3><p>Based in [YOUR CITY]. Working with clients worldwide, in your time zone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<style>
+.contact{padding:clamp(80px,11vw,170px) 0 clamp(70px,9vw,120px);position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:auto 0 -30vw 0;height:60vw;background:radial-gradient(60% 60% at 50% 100%,rgba(255,185,56,.2),transparent 70%);pointer-events:none}
+.cgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,100px);align-items:start;position:relative}
+.big{font:800 clamp(48px,8.4vw,140px)/.9 var(--display);letter-spacing:-.04em}
+.big em{font-style:normal;color:var(--star)}
+.cgrid .note{margin-top:28px;color:var(--mute);max-width:40ch}
+form{display:flex;flex-direction:column;gap:22px;background:rgba(18,21,36,.7);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,38px);backdrop-filter:blur(10px)}
+.f{display:flex;flex-direction:column;gap:8px;border:0;padding:0;margin:0;min-width:0}
+.f label,.f legend{padding:0}
+input[type=text],input[type=email],select,textarea{width:100%;min-height:50px;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--ivory);font:400 16px/1.4 var(--body);transition:border-color .2s}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--star);box-shadow:0 0 0 3px rgba(255,185,56,.2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:15px;color:var(--mute);transition:all .2s}
+.chips input:checked+span{background:var(--star);border-color:var(--star);color:#1a1100;font-weight:600}
+.chips input:focus-visible+span{outline:2px solid var(--star);outline-offset:3px}
+form .btn{align-self:flex-start}
+.sent{display:none;flex-direction:column;gap:14px}.sent.show{display:flex}
+.sent textarea{min-height:170px;font:400 14px/1.5 var(--mono)}
+.sent .msg{color:#CFD1DE}
+@media (max-width:900px){.cgrid{grid-template-columns:1fr}}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cgrid">
+      <div><p class="mono" style="margin-bottom:22px">Start a project</p><h2 class="big">Let's make something that <em>shines.</em></h2><p class="note">Tell us what you are making and when it needs to land. You will get a reply with questions, a rough timeline and a next step.</p></div>
+      <div>
+        <form id="brief" novalidate>
+          <div class="f"><label class="mono" for="name">Your name</label><input type="text" id="name" required autocomplete="name"></div>
+          <div class="f"><label class="mono" for="email">Email</label><input type="email" id="email" required autocomplete="email"></div>
+          <fieldset class="f"><legend class="mono">What are we making?</legend>
+            <div class="chips">
+              <label><input type="radio" name="kind" id="k1" value="Brand film" checked><span>Brand film</span></label>
+              <label><input type="radio" name="kind" id="k2" value="Character animation"><span>Character</span></label>
+              <label><input type="radio" name="kind" id="k3" value="Product visualisation"><span>Product</span></label>
+              <label><input type="radio" name="kind" id="k4" value="Game or VFX"><span>Game or VFX</span></label>
+              <label><input type="radio" name="kind" id="k5" value="Something else"><span>Something else</span></label>
+            </div></fieldset>
+          <div class="f"><label class="mono" for="budget">Budget range</label><select id="budget"><option>Not sure yet</option><option>Under 10,000</option><option>10,000 to 30,000</option><option>30,000 to 100,000</option><option>100,000 and up</option></select></div>
+          <div class="f"><label class="mono" for="msg">The idea</label><textarea id="msg" required placeholder="Runtime, audience, deadline, anything you already have."></textarea></div>
+          <button class="btn hot" type="submit">Prepare my brief <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+          <p class="mono" id="err" role="alert" style="color:var(--nova);display:none">Add your name, a valid email and a line about the idea.</p>
+        </form>
+        <div class="sent" id="sent" aria-live="polite">
+          <p class="mono" style="color:var(--star)">Brief ready</p>
+          <p class="msg">This page cannot send email by itself. Copy the brief and send it to <strong>[YOUR EMAIL]</strong> and we will reply within two working days.</p>
+          <label class="mono" for="out">Your brief</label><textarea id="out" readonly></textarea>
+          <div class="cta" style="margin:0"><button class="btn hot" type="button" id="copy">Copy brief</button><button class="btn" type="button" id="again">Edit</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<style>
+footer{border-top:1px solid var(--line);padding:34px 0 44px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot .brand{font-size:18px}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap foot">
+  <a class="brand" href="#top" data-go="top"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 2.5c.9 0 1.5.5 1.9 1.4l2.7 5.8 6.3.8c1.9.2 2.6 2.4 1.2 3.7l-4.6 4.3 1.2 6.3c.3 1.9-1.6 3.3-3.3 2.4L16 24.2l-5.5 3c-1.7.9-3.6-.5-3.3-2.4l1.2-6.3-4.6-4.3c-1.4-1.3-.7-3.5 1.2-3.7l6.3-.8 2.7-5.8c.4-.9 1-1.4 1.7-1.4z" fill="#FFB938"/></svg>Star Animations</a>
+  <nav class="mono" aria-label="Social"><span>[Vimeo]</span><span>[Instagram]</span><span>[LinkedIn]</span><span>[YOUR EMAIL]</span></nav>
+  <span class="mono">© 2026 Star Animations</span>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------- helpers ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.go);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});}));
+const nav=$('#nav');const onScroll=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- hero: WebGL star ---------- */
+(function(){
+  const hero=$('.hero'),canvas=$('#stage');
+  if(typeof THREE==='undefined'){hero.classList.add('nogl');return;}
+  let r;try{r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){hero.classList.add('nogl');return;}
+  r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;r.outputEncoding=THREE.sRGBEncoding;
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,120);cam.position.set(0,0,9);
+  /* studio environment for glossy reflections */
+  const env=new THREE.Scene();env.add(new THREE.Mesh(new THREE.SphereGeometry(30,24,16),new THREE.MeshBasicMaterial({color:0x151833,side:THREE.BackSide})));
+  const panel=(w,h,p,c,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(p[0],p[1],p[2]);m.lookAt(0,0,0);env.add(m);};
+  panel(14,5,[0,12,5],0xfff2dd,7);panel(4,12,[-12,0,3],0xffb938,6);panel(4,12,[12,2,-3],0xff5c7a,6);panel(10,3,[0,-10,6],0x7aa7ff,2.6);panel(6,6,[0,0,-14],0xffffff,1.2);
+  const pm=new THREE.PMREMGenerator(r);scene.environment=pm.fromScene(env,.03).texture;pm.dispose();
+  /* rounded star */
+  function starShape(R,ri,k){const P=[];for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,d=i%2?ri:R;P.push(new THREE.Vector2(Math.cos(a)*d,Math.sin(a)*d));}
+    const s=new THREE.Shape(),n=P.length;for(let i=0;i<n;i++){const p=P[i],a=p.clone().lerp(P[(i+n-1)%n],k),b=p.clone().lerp(P[(i+1)%n],k);i?s.lineTo(a.x,a.y):s.moveTo(a.x,a.y);s.quadraticCurveTo(p.x,p.y,b.x,b.y);}s.closePath();return s;}
+  const geo=new THREE.ExtrudeGeometry(starShape(1.25,.56,.24),{depth:.4,bevelEnabled:true,bevelThickness:.24,bevelSize:.17,bevelSegments:12,curveSegments:18});geo.center();
+  const mat=(c,m,ro)=>new THREE.MeshPhysicalMaterial({color:c,metalness:m,roughness:ro,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.25});
+  const rig=new THREE.Group();scene.add(rig);
+  const star=new THREE.Mesh(geo,mat(0xffb23a,.75,.22));rig.add(star);
+  const sats=[[.34,3.1,0xff5c7a,.62,.3],[.24,2.5,0xf4f0e6,.8,-.5],[.18,3.7,0xffd27a,.5,.9]].map(([s,rad,c,sp,ph])=>{const piv=new THREE.Group();const m=new THREE.Mesh(geo,mat(c,.5,.3));m.scale.setScalar(s);m.position.x=rad;piv.add(m);piv.rotation.x=ph;rig.add(piv);return{piv,m,sp};});
+  /* glow */
+  const gc=document.createElement('canvas');gc.width=gc.height=256;const g=gc.getContext('2d'),gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,190,80,.85)');gr.addColorStop(.35,'rgba(255,120,70,.28)');gr.addColorStop(1,'rgba(255,92,122,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.75}));glow.scale.setScalar(9);glow.position.z=-1.5;rig.add(glow);
+  /* lights */
+  const l1=new THREE.PointLight(0xffb938,40,30);l1.position.set(-4,3,5);const l2=new THREE.PointLight(0xff5c7a,36,30);l2.position.set(5,-2,3);scene.add(l1,l2,new THREE.AmbientLight(0x6670a0,.25));
+  /* stars + dust ring */
+  function pts(n,fn,size,col,op){const a=new Float32Array(n*3);for(let i=0;i<n;i++){const v=fn(i);a[i*3]=v[0];a[i*3+1]=v[1];a[i*3+2]=v[2];}const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.BufferAttribute(a,3));return new THREE.Points(b,new THREE.PointsMaterial({size,color:col,transparent:true,opacity:op,depthWrite:false,sizeAttenuation:true}));}
+  const rnd=()=>Math.random()*2-1;
+  const far=pts(1600,()=>{const d=new THREE.Vector3(rnd(),rnd(),rnd()).normalize().multiplyScalar(18+Math.random()*30);return[d.x,d.y,d.z-6];},.11,0xf4f0e6,.8);
+  const warm=pts(220,()=>{const d=new THREE.Vector3(rnd(),rnd(),rnd()).normalize().multiplyScalar(10+Math.random()*24);return[d.x,d.y,d.z-6];},.2,0xffb938,.9);
+  const ring=pts(700,i=>{const a=Math.random()*Math.PI*2,rad=4.2+Math.random()*1.6;return[Math.cos(a)*rad,rnd()*.35,Math.sin(a)*rad];},.045,0xffd9a0,.75);ring.rotation.x=1.2;ring.rotation.z=.35;rig.add(ring);
+  scene.add(far,warm);
+  /* layout + loop */
+  let baseX=2.4,baseY=0,sc=1;
+  function size(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const wide=w/h>1.1;baseX=wide?2.6:0;baseY=wide?.15:1.7;sc=wide?1:.78;rig.scale.setScalar(sc);if(RM||!running)draw(0);}
+  const m={x:0,y:0},c={x:0,y:0};addEventListener('pointermove',e=>{m.x=e.clientX/innerWidth*2-1;m.y=e.clientY/innerHeight*2-1;},{passive:true});
+  function draw(t){c.x+=(m.x-c.x)*.05;c.y+=(m.y-c.y)*.05;
+    rig.position.set(baseX+c.x*.25,baseY+Math.sin(t*.9)*.12-c.y*.15,0);
+    star.rotation.y=t*.45+c.x*.7;star.rotation.x=Math.sin(t*.5)*.18+c.y*.4;star.rotation.z=Math.sin(t*.3)*.08;
+    sats.forEach((s,i)=>{s.piv.rotation.y=t*s.sp+i*2;s.m.rotation.y=t*1.2;s.m.rotation.x=t*.8;});
+    ring.rotation.y=t*.08;far.rotation.y=t*.004+c.x*.03;far.rotation.x=c.y*.02;warm.rotation.y=-t*.006;
+    l1.position.x=-4+Math.sin(t*.6)*1.5;l2.position.y=-2+Math.cos(t*.5)*1.5;glow.material.opacity=.65+Math.sin(t*1.3)*.1;
+    r.render(scene,cam);}
+  let running=false,raf=0;
+  const loop=ms=>{draw(ms*.001);raf=requestAnimationFrame(loop);};
+  size();addEventListener('resize',size);
+  if(RM){draw(1.4);}else{new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!running){running=true;raf=requestAnimationFrame(loop);}else if(!v&&running){running=false;cancelAnimationFrame(raf);}}).observe(hero);}
+})();
+
+/* ---------- work: procedural scene canvases ---------- */
+(function(){
+  const TAU=Math.PI*2;
+  const rot=(p,ax,ay)=>{let[x,y,z]=p,c=Math.cos(ay),s=Math.sin(ay);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(ax);s=Math.sin(ax);[y,z]=[y*c-z*s,y*s+z*c];return[x,y,z];};
+  const bg=(x,w,h,a,b)=>{const g=x.createLinearGradient(0,0,w*.4,h);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,w,h);};
+  const sphere=(x,px,py,rad,c1,c2)=>{const g=x.createRadialGradient(px-rad*.35,py-rad*.4,rad*.05,px,py,rad);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.beginPath();x.arc(px,py,rad,0,TAU);x.fill();};
+  const S={
+    orbs(x,w,h,t){bg(x,w,h,'#1b1740','#07080f');const cx=w/2,cy=h*.46;const a=[];for(let i=0;i<9;i++){const q=t*.55+i*TAU/9;a.push({px:cx+Math.cos(q)*w*.32,py:cy+Math.sin(q*2+i)*h*.05+Math.sin(q)*h*.06,z:Math.sin(q),i});}
+      a.push({px:cx,py:cy,z:0,big:1});a.sort((p,q)=>p.z-q.z);a.forEach(o=>{if(o.big)sphere(x,o.px,o.py,w*.18,'#FFE3A3','#E8721F');else sphere(x,o.px,o.py,w*(.035+.03*(o.z+1)/2),o.i%2?'#FF9DB0':'#FFF2D6',o.i%2?'#B52A4B':'#8d6a3c');});},
+    tunnel(x,w,h,t){bg(x,w,h,'#0b1030','#05060b');x.save();x.translate(w/2,h*.45);for(let i=0;i<18;i++){const s=((i+t*.7)%18)/18,z=s*s,sz=z*w*1.15+6;x.save();x.rotate(s*.9+t*.08);x.strokeStyle=`rgba(${i%3?255:255},${i%3?185:92},${i%3?56:122},${.95-s*.9})`;x.lineWidth=1+z*5;x.beginPath();x.roundRect(-sz/2,-sz/2,sz,sz,sz*.18);x.stroke();x.restore();}x.restore();},
+    blob(x,w,h,t){bg(x,w,h,'#240f2c','#07070e');x.globalCompositeOperation='lighter';const cs=['255,92,122','255,185,56','120,150,255','255,140,90'];for(let i=0;i<5;i++){const px=w/2+Math.cos(t*.5+i*1.7)*w*.2,py=h*.46+Math.sin(t*.7+i*2.1)*h*.14,rd=w*(.26+.04*Math.sin(t+i)),g=x.createRadialGradient(px,py,0,px,py,rd);g.addColorStop(0,`rgba(${cs[i%4]},.85)`);g.addColorStop(1,`rgba(${cs[i%4]},0)`);x.fillStyle=g;x.beginPath();x.arc(px,py,rd,0,TAU);x.fill();}x.globalCompositeOperation='source-over';},
+    cube(x,w,h,t){bg(x,w,h,'#10243a','#06080e');const V=[];for(let i=0;i<8;i++)V.push([i&1?1:-1,i&2?1:-1,i&4?1:-1]);const F=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]];
+      const draw=(sz,ox,oy,ph,hue)=>{const P=V.map(v=>rot(v,t*.5+ph,t*.7+ph));const fs=F.map(f=>{const q=f.map(i=>P[i]),z=q.reduce((a,p)=>a+p[2],0)/4;const u=[q[1][0]-q[0][0],q[1][1]-q[0][1],q[1][2]-q[0][2]],v=[q[3][0]-q[0][0],q[3][1]-q[0][1],q[3][2]-q[0][2]];const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const l=Math.hypot(...n)||1;return{q,z,sh:Math.max(0,(-n[0]*.3-n[1]*.6-n[2]*.7)/l)};}).sort((a,b)=>a.z-b.z);
+        fs.forEach(f=>{x.beginPath();f.q.forEach((p,i)=>{const px=ox+p[0]*sz,py=oy+p[1]*sz;i?x.lineTo(px,py):x.moveTo(px,py);});x.closePath();const L=35+Math.abs(f.sh)*45;x.fillStyle=`hsl(${hue} 90% ${L}%)`;x.fill();x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1.5;x.stroke();});};
+      draw(w*.17,w*.5,h*.45,0,38);draw(w*.07,w*.74,h*.25,2,350);},
+    ribbon(x,w,h,t){bg(x,w,h,'#07242b','#05070b');for(let j=0;j<34;j++){const k=j/33;x.beginPath();for(let i=0;i<=60;i++){const u=i/60,px=u*w*1.2-w*.1,py=h*(.3+k*.4)+Math.sin(u*7+t*.9+k*4)*h*.07*(1+k)+Math.sin(u*3-t*.6)*h*.05;i?x.lineTo(px,py):x.moveTo(px,py);}x.strokeStyle=`hsla(${165-k*170} 95% ${55+k*10}% / ${.25+k*.7})`;x.lineWidth=1.5;x.stroke();}},
+    rings(x,w,h,t){bg(x,w,h,'#2a1608','#06060b');x.save();x.translate(w/2,h*.46);for(let i=0;i<16;i++){const k=i/15;x.save();x.rotate(t*.15+i*.19);x.beginPath();x.ellipse(0,0,w*.36,w*.36*Math.abs(Math.cos(t*.45+i*.2))+2,0,0,TAU);x.strokeStyle=`hsla(${35-k*30} 100% ${60}% / ${.2+k*.6})`;x.lineWidth=1+k*2.5;x.stroke();x.restore();}sphere(x,0,0,w*.06,'#fff3d0','#ff9a3a');x.restore();}
+  };
+  const items=[...document.querySelectorAll('.card canvas')].map(cv=>({cv,x:cv.getContext('2d'),fn:S[cv.dataset.scene],vis:false,ph:Math.random()*5}));
+  function fit(o){const d=Math.min(devicePixelRatio||1,2),w=o.cv.clientWidth,h=o.cv.clientHeight;if(!w)return;o.cv.width=w*d;o.cv.height=h*d;o.x.setTransform(d,0,0,d,0,0);o.w=w;o.h=h;}
+  const paint=(o,t)=>{if(!o.w)fit(o);if(o.w)o.fn(o.x,o.w,o.h,t+o.ph);};
+  items.forEach(o=>{fit(o);paint(o,1);});
+  addEventListener('resize',()=>items.forEach(o=>{fit(o);paint(o,1);}));
+  if(RM)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const o=items.find(i=>i.cv===e.target);o.vis=e.isIntersecting;}),{rootMargin:'100px'});items.forEach(o=>io.observe(o.cv));
+  const tick=ms=>{items.forEach(o=>o.vis&&paint(o,ms*.001));requestAnimationFrame(tick);};requestAnimationFrame(tick);
+})();
+(function(){const rail=$('#rail'),step=()=>Math.min(rail.clientWidth*.8,450);
+  $('#prev').addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:RM?'auto':'smooth'}));
+  $('#next').addEventListener('click',()=>rail.scrollBy({left:step(),behavior:RM?'auto':'smooth'}));
+  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();rail.scrollBy({left:step(),behavior:'smooth'});}if(e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:-step(),behavior:'smooth'});}});})();
+
+/* ---------- process: scroll-driven timecode ---------- */
+(function(){
+  const sec=$('#pgrid'),steps=[...document.querySelectorAll('.step')],names=['Brief & script','Storyboard & animatic','Modelling & rigging','Layout & animation','Lighting & rendering','Comp, grade & delivery'];
+  const read=$('#tcRead'),nm=$('#tcName'),bar=$('.bar i'),list=$('#steps'),TOTAL=30*24;let last=-1;
+  const pad=n=>String(n).padStart(2,'0');
+  function upd(){const b=list.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*.55-b.top)/(b.height)));
+    sec.style.setProperty('--p',p);list.style.setProperty('--p',p);$('.tc').style.setProperty('--p',p);
+    const f=Math.round(p*TOTAL),s=Math.floor(f/24),fr=f%24;read.innerHTML=pad(Math.floor(s/60))+'<b>:</b>'+pad(s%60)+'<b>:</b>'+pad(fr);
+    const idx=Math.min(5,Math.floor(p*6));if(idx!==last){last=idx;nm.textContent=names[idx];steps.forEach((el,i)=>el.classList.toggle('on',i<=idx));}}
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+
+/* ---------- contact form ---------- */
+(function(){
+  const f=$('#brief'),sent=$('#sent'),err=$('#err'),out=$('#out');
+  f.addEventListener('submit',e=>{e.preventDefault();const n=$('#name').value.trim(),m=$('#email').value.trim(),i=$('#msg').value.trim();
+    if(!n||!/^\S+@\S+\.\S+$/.test(m)||!i){err.style.display='block';return;}err.style.display='none';
+    const k=(document.querySelector('input[name=kind]:checked')||{}).value||'';
+    out.value=`Star Animations project brief\n\nName: ${n}\nEmail: ${m}\nProject type: ${k}\nBudget: ${$('#budget').value}\n\nThe idea:\n${i}`;
+    f.style.display='none';sent.classList.add('show');out.focus();});
+  $('#again').addEventListener('click',()=>{sent.classList.remove('show');f.style.display='flex';});
+  $('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(out.value);b.textContent='Copied';}catch(x){out.select();b.textContent='Select and copy';}setTimeout(()=>b.textContent='Copy brief',2200);});
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
